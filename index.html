@@ -59,10 +59,7 @@ p{margin:0 0 8px}
 /* ===== 広告（48pxバナー + 小さな表示ラベル、未読込でも高さ固定） ===== */
 .ad-slot{flex:0 0 58px;width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;overflow:hidden}
 .ad-label{align-self:flex-start;flex:0 0 10px;height:10px;padding:0 8px;font-size:8px;line-height:10px;font-weight:700;color:var(--sky-ink-soft)}
-.ad-content{flex:0 0 48px;width:100%;max-width:320px;height:48px;min-height:48px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ad-content iframe,.ad-content img,.ad-content table{max-width:100% !important}
-.admax-slot{flex:0 0 auto;height:auto;min-height:58px;overflow:visible}
-.admax-slot .ad-content{flex:0 0 auto;height:auto;min-height:48px;overflow:visible}
+.ad-frame{flex:0 0 48px;display:block;width:320px;max-width:100%;height:48px;min-height:48px;border:0;overflow:hidden;background:transparent}
 
 /* ===== 上部バー ===== */
 .topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 0}
@@ -725,24 +722,20 @@ html[data-tod="night"] .town .smoke{fill:#6c7cb0;stroke:#34417a}
     <div class="stars"><i></i></div>
   </div>
 
-  <!-- 広告枠（広告が読み込めない場合も高さを保つ） -->
+  <!-- 楽天広告: 独立したiframeの中だけでスクリプトを動かす -->
   <aside class="ad-slot" aria-label="広告">
     <span class="ad-label">広告</span>
-    <div class="ad-content">
-      <script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="57d4969b.276ad1ad.57d4969c.c7cf8c3a";rakuten_items="ctsmatch";rakuten_genreId="0";rakuten_size="320x48";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="on";rakuten_ts="1798885142053";</script>
-      <script type="text/javascript" src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106"></script>
-    </div>
+    <iframe class="ad-frame" title="楽天広告" width="320" height="48" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" data-ad-src="data:text/html;charset=utf-8,%3C%21doctype%20html%3E%3Chtml%20lang%3D%27ja%27%3E%3Chead%3E%3Cmeta%20name%3D%27viewport%27%20content%3D%27width%3Ddevice-width%2Cinitial-scale%3D1%27%3E%3Cstyle%3Ehtml%2Cbody%7Bmargin%3A0%3Bwidth%3A100%25%3Bheight%3A100%25%3Boverflow%3Ahidden%7Dbody%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%3C%2Fstyle%3E%3C%2Fhead%3E%3Cbody%3E%3Cscript%3Etry%7Bvar%20pageUrl%3DdecodeURIComponent%28location.hash.slice%281%29%29%3Bif%28pageUrl%29Object.defineProperty%28document%2C%27URL%27%2C%7Bget%3Afunction%28%29%7Breturn%20pageUrl%7D%7D%29%7Dcatch%28e%29%7B%7D%3C%2Fscript%3E%3Cscript%3Erakuten_design%3D%27slide%27%3Brakuten_affiliateId%3D%2757d4969b.276ad1ad.57d4969c.c7cf8c3a%27%3Brakuten_items%3D%27ctsmatch%27%3Brakuten_genreId%3D%270%27%3Brakuten_size%3D%27320x48%27%3Brakuten_target%3D%27_blank%27%3Brakuten_theme%3D%27gray%27%3Brakuten_border%3D%27off%27%3Brakuten_auto_mode%3D%27on%27%3Brakuten_genre_title%3D%27off%27%3Brakuten_recommend%3D%27on%27%3Brakuten_ts%3D%271798885142053%27%3B%3C%2Fscript%3E%3Cscript%20src%3D%27https%3A%2F%2Fxml.affiliate.rakuten.co.jp%2Fwidget%2Fjs%2Frakuten_widget.js%3F20230106%27%3E%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E"></iframe>
   </aside>
 
-  <!-- AdMax広告（Rakutenとは別枠。未読込時は最小の空きだけ確保） -->
+  <!-- AdMaxも別の独立したiframeにして画面の下に浮かばせない -->
   <aside class="ad-slot admax-slot" aria-label="広告">
     <span class="ad-label">広告</span>
-    <div class="ad-content">
-      <!-- admax -->
-      <script src="https://adm.shinobi.jp/s/ead84072a9fd1eb14dedaa932a81a078"></script>
-      <!-- admax -->
-    </div>
+    <iframe class="ad-frame" title="AdMax広告" width="320" height="48" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" data-ad-src="data:text/html;charset=utf-8,%3C%21doctype%20html%3E%3Chtml%20lang%3D%27ja%27%3E%3Chead%3E%3Cmeta%20name%3D%27viewport%27%20content%3D%27width%3Ddevice-width%2Cinitial-scale%3D1%27%3E%3Cstyle%3Ehtml%2Cbody%7Bmargin%3A0%3Bwidth%3A100%25%3Bheight%3A100%25%3Boverflow%3Ahidden%7Dbody%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%3C%2Fstyle%3E%3C%2Fhead%3E%3Cbody%3E%3Cscript%3Etry%7Bvar%20pageUrl%3DdecodeURIComponent%28location.hash.slice%281%29%29%3Bif%28pageUrl%29Object.defineProperty%28document%2C%27URL%27%2C%7Bget%3Afunction%28%29%7Breturn%20pageUrl%7D%7D%29%7Dcatch%28e%29%7B%7D%3C%2Fscript%3E%3Cscript%20src%3D%27https%3A%2F%2Fadm.shinobi.jp%2Fs%2Fead84072a9fd1eb14dedaa932a81a078%27%3E%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E"></iframe>
   </aside>
+
+  <!-- 実際に開いたページのURLを、各広告ウィジェットへ伝える -->
+  <script>(function(){document.querySelectorAll("iframe.ad-frame").forEach(function(f){f.src=f.getAttribute("data-ad-src")+"#"+encodeURIComponent(location.href);});})();</script>
 
   <!-- 上部バー -->
   <header class="topbar">
